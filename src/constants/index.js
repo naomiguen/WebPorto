@@ -154,17 +154,17 @@ export const ORGANIZATIONS = [
   },
   {
     year: "Maret 2026 - Sekarang",
-    role: "Kepala Divisi Eksternal",
-    organization: "Badan Manajerial KM ITK",
-    description: "Memimpin divisi dalam merencanakan dan menjalankan program kerja yang berhubungan dengan pihak eksternal kampus, serta membangun dan menjaga relasi dengan organisasi dan mitra di luar kampus.",
-    image: `${FOTO.badanManajerial}/kadiv-eksternal.jpeg`,
-  },
-  {
-    year: "Maret 2026 - Sekarang",
     role: "Kepala Departemen Persekutuan",
     organization: "Persekutuan Mahasiswa Kristen (PMK)",
     description: "Memimpin Departemen Persekutuan dengan merencanakan, mengoordinasikan, dan mengawasi program departemen sesuai tujuan dan nilai organisasi. Mengorganisir kegiatan persekutuan, program pengembangan rohani, dan inisiatif pembangunan komunitas antar anggota. Memantau dan mengevaluasi pelaksanaan program kerja secara berkala untuk memastikan efektivitas dan perbaikan berkelanjutan.",
     image: `${FOTO.pmk}/organogram1.jpeg`, // foto sampul kartu (opsional)
+  },
+  {
+    year: "Maret 2026 - Sekarang",
+    role: "Kepala Divisi Eksternal",
+    organization: "Badan Manajerial KM ITK",
+    description: "Memimpin divisi dalam merencanakan dan menjalankan program kerja yang berhubungan dengan pihak eksternal kampus, serta membangun dan menjaga relasi dengan organisasi dan mitra di luar kampus.",
+    image: `${FOTO.badanManajerial}/kadiv-eksternal.jpeg`,
   },
   {
     year: "2024 - Sekarang",
