@@ -1,13 +1,13 @@
 import { ORGANIZATIONS, COMMITTEES, WORK_EXPERIENCE, hasPhotos } from "../constants";
-import { Briefcase, Calendar, Users, ArrowRight, GraduationCap, FlaskConical, MapPin } from "lucide-react";
+import { Briefcase, Calendar, Users, ArrowRight, GraduationCap, FlaskConical, MapPin, BookOpen } from "lucide-react";
 import { Link } from "react-router-dom";
 import Reveal from "../components/Reveal";
 import { FloatingSparkle, FloatingHeart } from "../components/Deco";
 import Starfield from "../components/Starfield";
 import useLang from "../i18n/useLang";
 
-// Ikon kartu magang/asisten menurut jenisnya
-const WORK_ICONS = { intern: Briefcase, teaching: GraduationCap, lab: FlaskConical };
+// Ikon kartu pengalaman kerja/magang menurut jenisnya
+const WORK_ICONS = { intern: Briefcase, teaching: GraduationCap, lab: FlaskConical, tutor: BookOpen };
 
 // Helper: convert string to URL-friendly slug
 const toSlug = (str) =>
@@ -22,7 +22,7 @@ const Experience = () => {
 
   return (
     <div id="pengalaman">
-      {/* SECTION MAGANG & ASISTEN */}
+      {/* SECTION PENGALAMAN KERJA & MAGANG */}
       <section className="relative overflow-x-clip py-12 sm:py-16 md:py-20 px-4 sm:px-6 bg-gradient-to-b from-[#D92F7A] via-[#EC5A92] to-[#F7A8C4]">
         <Starfield count={20} seed={91} />
         <FloatingHeart className="right-[7%] top-16 text-white/40" size={30} />
@@ -69,7 +69,7 @@ const Experience = () => {
                           <h3 className="mt-3 text-xl sm:text-2xl font-bold leading-snug text-[#AC1754] group-hover:text-[#E53888] transition-colors">
                             {role}
                           </h3>
-                          <p className="mt-1 text-sm sm:text-base font-semibold text-gray-500">{item.organization}</p>
+                          <p className="mt-1 text-sm sm:text-base font-semibold text-gray-500">{tr("work", item.key, "organization", item.organization)}</p>
 
                           {item.description && (
                             <p className="mt-4 text-sm sm:text-base leading-relaxed text-gray-600">{item.description}</p>
@@ -112,7 +112,7 @@ const Experience = () => {
         <FloatingHeart className="right-[6%] bottom-16 text-[#E53888]/30" delay={-3} size={30} />
 
         <div className="relative max-w-6xl mx-auto">
-          <Reveal as="h2" className="text-2xl sm:text-3xl md:text-4xl font-black text-[#8E1244] mb-12 sm:mb-16 md:mb-20 text-center uppercase tracking-widest">
+          <Reveal as="h2" className="text-2xl sm:text-3xl md:text-4xl title-pop font-black mb-12 sm:mb-16 md:mb-20 text-center uppercase tracking-widest">
             {t.section.organizations}
           </Reveal>
 
@@ -175,10 +175,10 @@ const Experience = () => {
                   </div>
 
                   {/* Foto dengan Hover Effect */}
-                  <Reveal variant={isEven ? "right" : "left"} delay={150} className="flex-1 w-full group">
-                    <div className="relative overflow-hidden rounded-2xl sm:rounded-3xl shadow-2xl border-4 border-white group-hover:border-[#E53888] transition-all duration-300">
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#AC1754]/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10"></div>
-                      {item.image ? (
+                  {item.image ? (
+                    <Reveal variant={isEven ? "right" : "left"} delay={150} className="flex-1 w-full group">
+                      <div className="relative overflow-hidden rounded-2xl sm:rounded-3xl shadow-2xl border-4 border-white group-hover:border-[#E53888] transition-all duration-300">
+                        <div className="absolute inset-0 bg-gradient-to-t from-[#AC1754]/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10"></div>
                         <img
                           src={item.image}
                           alt={tr("organizations", item.role, "role", item.role)}
@@ -186,20 +186,15 @@ const Experience = () => {
                           decoding="async"
                           className="w-full h-64 sm:h-80 md:h-96 lg:h-[400px] object-cover group-hover:scale-110 transition-transform duration-500"
                         />
-                      ) : (
-                        // Belum ada foto: tampilkan panel berwarna dengan nama organisasi
-                        <div className="flex h-64 sm:h-80 md:h-96 lg:h-[400px] w-full flex-col items-center justify-center gap-4 bg-gradient-to-br from-[#E53888] via-[#F37199] to-[#AC1754] px-6 text-center">
-                          <Users size={56} className="text-white/90" />
-                          <p className="text-lg sm:text-2xl font-black leading-snug text-white drop-shadow">
-                            {tr("organizations", item.role, "organization", item.organization)}
-                          </p>
+                        <div className="absolute bottom-4 right-4 bg-white p-3 rounded-2xl opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-300 z-20">
+                          <Users size={24} className="text-[#AC1754]" />
                         </div>
-                      )}
-                      <div className="absolute bottom-4 right-4 bg-white p-3 rounded-2xl opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-300 z-20">
-                        <Users size={24} className="text-[#AC1754]" />
                       </div>
-                    </div>
-                  </Reveal>
+                    </Reveal>
+                  ) : (
+                    // Tanpa foto: sisi ini dikosongkan (desktop) supaya kartu tetap di sisi garis waktunya
+                    <div aria-hidden="true" className="hidden md:block flex-1" />
+                  )}
                 </div>
               );
             })}
@@ -232,7 +227,7 @@ const Experience = () => {
                       {/* Year Badge */}
                       <div className={`inline-flex items-center gap-2 bg-[#F7A8C4] px-4 py-2 rounded-full mb-3 ${isEven ? 'md:ml-auto' : ''}`}>
                         <Calendar size={16} className="text-[#AC1754]" />
-                        <span className="text-[#AC1754] font-bold text-sm sm:text-base">{item.year}</span>
+                        <span className="text-[#AC1754] font-bold text-sm sm:text-base">{tr("committees", item.event, "year", item.year)}</span>
                       </div>
 
                       <h3 className="text-xl sm:text-2xl font-bold text-[#AC1754] mt-1 sm:mt-2 group-hover:text-[#E53888] transition-colors">
@@ -242,7 +237,7 @@ const Experience = () => {
                       {/* Event dengan Icon */}
                       <div className={`flex items-center gap-2 text-gray-500 font-semibold mb-3 sm:mb-4 text-sm sm:text-base ${isEven ? 'md:justify-end' : ''} justify-center md:justify-start`}>
                         <Briefcase size={16} />
-                        <p>{item.event}</p>
+                        <p>{tr("committees", item.event, "event", item.event)}</p>
                       </div>
 
                       <p className="text-gray-600 text-sm sm:text-base leading-relaxed">
@@ -263,21 +258,26 @@ const Experience = () => {
                   </div>
 
                   {/* Foto dengan Hover Effect */}
-                  <Reveal variant={isEven ? "right" : "left"} delay={150} className="flex-1 w-full group">
-                    <div className="relative overflow-hidden rounded-2xl sm:rounded-3xl shadow-2xl border-4 border-white group-hover:border-[#AC1754] transition-all duration-300">
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#AC1754]/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10"></div>
-                      <img
-                        src={item.image}
-                        alt={tr("committees", item.event, "role", item.role)}
-                        loading="lazy"
-                        decoding="async"
-                        className="w-full h-64 sm:h-80 md:h-96 lg:h-[400px] object-cover group-hover:scale-110 transition-transform duration-500"
-                      />
-                      <div className="absolute bottom-4 right-4 bg-white p-3 rounded-2xl opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-300 z-20">
-                        <Users size={24} className="text-[#AC1754]" />
+                  {item.image ? (
+                    <Reveal variant={isEven ? "right" : "left"} delay={150} className="flex-1 w-full group">
+                      <div className="relative overflow-hidden rounded-2xl sm:rounded-3xl shadow-2xl border-4 border-white group-hover:border-[#AC1754] transition-all duration-300">
+                        <div className="absolute inset-0 bg-gradient-to-t from-[#AC1754]/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10"></div>
+                        <img
+                          src={item.image}
+                          alt={tr("committees", item.event, "role", item.role)}
+                          loading="lazy"
+                          decoding="async"
+                          className="w-full h-64 sm:h-80 md:h-96 lg:h-[400px] object-cover group-hover:scale-110 transition-transform duration-500"
+                        />
+                        <div className="absolute bottom-4 right-4 bg-white p-3 rounded-2xl opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-300 z-20">
+                          <Users size={24} className="text-[#AC1754]" />
+                        </div>
                       </div>
-                    </div>
-                  </Reveal>
+                    </Reveal>
+                  ) : (
+                    // Tanpa foto: sisi ini dikosongkan (desktop) supaya kartu tetap di sisi garis waktunya
+                    <div aria-hidden="true" className="hidden md:block flex-1" />
+                  )}
                 </div>
               );
             })}

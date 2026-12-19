@@ -26,12 +26,14 @@ const Writings = () => {
       <div className="relative mx-auto max-w-6xl">
         <Reveal
           as="h2"
-          className="mb-4 text-center text-2xl font-black uppercase tracking-widest text-[#7A0F3A] sm:text-3xl md:text-4xl"
+          className="mb-4 text-center text-2xl title-pop font-black uppercase tracking-widest sm:text-3xl md:text-4xl"
         >
           {t.section.writings}
         </Reveal>
-        <Reveal className="mx-auto mb-10 max-w-xl text-center text-sm leading-relaxed text-[#5C0B2C] sm:mb-14 sm:text-base">
-          <p>{t.writings.subtitle}</p>
+        <Reveal className="mb-10 flex justify-center sm:mb-14">
+          <p className="w-fit max-w-full rounded-full bg-[#AC1754] px-5 py-2 text-center text-sm font-semibold leading-snug text-white shadow-lg shadow-[#AC1754]/30 sm:text-base">
+            {t.writings.subtitle}
+          </p>
         </Reveal>
 
         <div className="grid gap-6 sm:gap-8 md:grid-cols-2">

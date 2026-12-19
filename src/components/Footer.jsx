@@ -7,7 +7,7 @@ import Reveal from "./Reveal";
 import { FloatingHeart, FloatingSparkle } from "./Deco";
 import Starfield from "./Starfield";
 
-const EMAIL = "naomiguen4@gmail.com";
+const EMAIL = "guenn4@gmail.com";
 
 const Footer = () => {
   const { t } = useLang();

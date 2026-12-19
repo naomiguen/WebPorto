@@ -17,7 +17,7 @@ export const UI = {
     section: {
       education: "PENDIDIKAN",
       achievements: "BEASISWA & PENCAPAIAN",
-      work: "MAGANG & ASISTEN",
+      work: "PENGALAMAN KERJA & MAGANG",
       organizations: "ORGANISASI",
       committees: "KEPANITIAAN",
       projects: "Karya Pilihan",
@@ -81,7 +81,7 @@ export const UI = {
     section: {
       education: "EDUCATION",
       achievements: "SCHOLARSHIPS & ACHIEVEMENTS",
-      work: "INTERNSHIP & TEACHING ASSISTANT",
+      work: "WORK & INTERNSHIP EXPERIENCE",
       organizations: "ORGANIZATIONS",
       committees: "COMMITTEES",
       projects: "Selected Works",

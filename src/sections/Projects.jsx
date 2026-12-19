@@ -1,8 +1,22 @@
 import { PROJECTS } from "../constants";
-import { ExternalLink, Code2, Lock, Github } from "lucide-react";
+import { ExternalLink, Code2, Lock, Github, Calendar } from "lucide-react";
 import Reveal from "../components/Reveal";
 import Starfield from "../components/Starfield";
 import useLang from "../i18n/useLang";
+
+// Projek tanpa gambar dan dengan gambar dipisah ke grid masing-masing supaya tinggi kartu dalam satu baris seimbang.
+// Kalau jumlah kartunya ganjil di grid 2 kolom, kartu terakhir diletakkan di tengah.
+const TWO_COLS = "lg:grid-cols-2 lg:[&>*:last-child:nth-child(odd)]:col-span-2 lg:[&>*:last-child:nth-child(odd)]:mx-auto lg:[&>*:last-child:nth-child(odd)]:w-[calc(50%-1.25rem)]";
+const THREE_COLS = "lg:grid-cols-3";
+
+const groupProjects = (projects) => {
+  const textOnly = projects.filter((p) => !p.image);
+  const withImage = projects.filter((p) => p.image);
+  return [
+    { key: "text", items: textOnly, cols: textOnly.length % 3 === 0 ? THREE_COLS : TWO_COLS },
+    { key: "image", items: withImage, cols: TWO_COLS },
+  ].filter((group) => group.items.length > 0);
+};
 
 const Projects = () => {
   const { lang, t, tr } = useLang();
@@ -45,17 +59,20 @@ const Projects = () => {
           <div className="h-1 w-16 bg-gradient-to-r from-[#AC1754] to-[#E53888] rounded-full mx-auto mt-4"></div>
         </Reveal>
 
-        {/* Grid Layout - Responsive 1 Kolom (Mobile) & 2 Kolom (Desktop) */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-10">
-          {PROJECTS.map((project, index) => (
-            <Reveal key={index} delay={(index % 2) * 120} className="h-full">
+        {/* Grid Layout - Responsive 1 Kolom (Mobile), 2 atau 3 Kolom (Desktop) */}
+        <div className="space-y-8 sm:space-y-10">
+        {groupProjects(PROJECTS).map((group) => (
+        <div key={group.key} className={`grid grid-cols-1 gap-8 sm:gap-10 ${group.cols}`}>
+          {group.items.map((project, index) => (
+            <Reveal key={project.title} delay={(index % 3) * 120} className="h-full">
             <div
               className="group relative h-full bg-white/10 backdrop-blur-md rounded-2xl sm:rounded-3xl overflow-hidden border border-white/20 hover:bg-white/20 transition-all duration-500 hover:scale-[1.02] hover:shadow-2xl flex flex-col"
             >
-              {/* Image Container */}
+              {/* Image Container (hanya kalau projeknya punya gambar) */}
+              {project.image && (
               <div className="relative h-64 sm:h-72 md:h-80 overflow-hidden">
-                <img 
-                  src={project.image} 
+                <img
+                  src={project.image}
                   alt={tr("projects", project.title, "title", project.title)}
                   loading="lazy"
                   decoding="async"
@@ -90,9 +107,27 @@ const Projects = () => {
                   )}
                 </div>
               </div>
+              )}
 
               {/* Content Section - BACKGROUND PUTIH */}
               <div className="p-6 sm:p-8 flex-grow flex flex-col bg-white">
+                {/* Jenis projek & periode (opsional) */}
+                {(project.label || project.period) && (
+                  <div className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-2">
+                    {project.label && (
+                      <span className="rounded-full bg-[#F7A8C4] px-3 py-1 text-xs sm:text-sm font-bold text-[#AC1754]">
+                        {tr("projects", project.title, "label", project.label)}
+                      </span>
+                    )}
+                    {project.period && (
+                      <span className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-gray-500">
+                        <Calendar size={14} />
+                        {tr("projects", project.title, "period", project.period)}
+                      </span>
+                    )}
+                  </div>
+                )}
+
                 <h3 className="text-xl sm:text-2xl font-bold text-[#AC1754] mb-3 sm:mb-4 group-hover:text-[#E53888] transition-colors">
                   {tr("projects", project.title, "title", project.title)}
                 </h3>
@@ -100,6 +135,17 @@ const Projects = () => {
                 <p className="text-gray-600 text-sm sm:text-base leading-relaxed mb-6 sm:mb-8 flex-grow">
                   {tr("projects", project.title, "description", project.description)}
                 </p>
+
+                {/* Tanpa gambar: teknologi ditampilkan di sini */}
+                {!project.image && (
+                  <ul className="mb-6 flex flex-wrap gap-2">
+                    {project.tech.map((tag) => (
+                      <li key={tag} className="rounded-xl bg-[#F7A8C4]/40 px-3 py-1.5 text-[10px] font-extrabold uppercase tracking-wider text-[#AC1754]">
+                        {tag}
+                      </li>
+                    ))}
+                  </ul>
+                )}
 
                 {/* Decorative Line */}
                 <div className="mb-6 h-1 w-16 bg-gradient-to-r from-[#AC1754] to-[#E53888] rounded-full"></div>
@@ -151,6 +197,8 @@ const Projects = () => {
             </div>
             </Reveal>
           ))}
+        </div>
+        ))}
         </div>
       </div>
     </section>

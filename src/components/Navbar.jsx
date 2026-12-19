@@ -7,6 +7,8 @@ const Navbar = () => {
   const { t } = useLang();
   const [activeSection, setActiveSection] = useState('hero');
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  // true begitu halaman di-scroll sedikit: navbar berubah dari bar kotak menjadi pil mengambang
+  const [scrolled, setScrolled] = useState(false);
 
   // Fungsi untuk scroll halus ke bagian tertentu
   const scrollToSection = (id) => {
@@ -20,6 +22,8 @@ const Navbar = () => {
   // Detect section yang sedang terlihat
   useEffect(() => {
     const handleScroll = () => {
+      setScrolled(window.scrollY > 24);
+
       const sections = ['hero', 'pendidikan', 'pengalaman', 'projek', 'keahlian', 'tulisan', 'footer'];
       
       for (const sectionId of sections) {
@@ -34,7 +38,7 @@ const Navbar = () => {
       }
     };
 
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     handleScroll();
     
     return () => window.removeEventListener('scroll', handleScroll);
@@ -64,46 +68,61 @@ const Navbar = () => {
 
   return (
     <>
-    <nav className="fixed top-0 left-0 w-full z-50 bg-white/70 backdrop-blur-md border-b border-gray-200/50 shadow-sm">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between">
-        
+    {/* Lapisan luar memberi jarak dari tepi layar saat berbentuk pil; lapisan dalam adalah bar/pil-nya.
+        Semua perubahan bentuk (lebar, tinggi, sudut, jarak, bayangan) dianimasikan bersamaan. */}
+    <nav
+      className={`fixed inset-x-0 top-0 z-50 transition-[padding] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+        scrolled ? 'px-3 pt-3 sm:px-4 sm:pt-4' : 'px-0 pt-0'
+      }`}
+    >
+      <div
+        className={`mx-auto flex items-center justify-between transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+          scrolled
+            ? 'h-14 sm:h-16 max-w-5xl rounded-[2rem] border border-white/70 bg-white/80 px-4 sm:px-5 shadow-lg shadow-[#AC1754]/15 backdrop-blur-xl'
+            : 'h-16 sm:h-20 max-w-full rounded-none border-x-0 border-t-0 border-b border-gray-200/50 bg-white/70 px-[max(1rem,calc((100%-80rem)/2+1.5rem))] shadow-sm backdrop-blur-md'
+        }`}
+      >
+
         {/* LOGO / NAMA */}
-        <div 
-          className="text-[#AC1754] font-black text-xl sm:text-2xl tracking-tighter cursor-pointer hover:text-[#E53888] transition-colors z-50" 
+        <button
+          type="button"
+          className="text-[#AC1754] font-black text-xl sm:text-2xl tracking-tighter hover:text-[#E53888] transition-colors"
           onClick={() => scrollToSection('hero')}
+          aria-label="Home"
         >
           NR<span className="text-[#E53888]">.</span>
-        </div>
+        </button>
 
         {/* HAMBURGER BUTTON (Mobile) */}
         <button
           onClick={() => setIsMenuOpen(!isMenuOpen)}
-          className="md:hidden text-[#AC1754] hover:text-[#E53888] transition-colors z-50"
+          className="md:hidden -mr-1 rounded-full p-1.5 text-[#AC1754] hover:bg-[#F7A8C4]/40 hover:text-[#E53888] transition-colors"
           aria-label={t.nav.menu}
+          aria-expanded={isMenuOpen}
         >
-          {isMenuOpen ? <X size={28} /> : <Menu size={28} />}
+          {isMenuOpen ? <X size={26} /> : <Menu size={26} />}
         </button>
 
-        {/* MENU LINKS (Desktop) */}
-        <div className="hidden md:flex gap-4 lg:gap-6 xl:gap-8 items-center">
+        {/* MENU LINKS (Desktop): item aktif disorot dengan pil kecil */}
+        <div className="hidden md:flex items-center gap-0.5 lg:gap-1 xl:gap-1.5">
           {menuItems.map((item) => {
             const isActive = activeSection === item.id;
             return (
               <button
                 key={item.id}
                 onClick={() => scrollToSection(item.id)}
-                className="text-[#AC1754] font-semibold text-sm uppercase tracking-wide hover:text-[#E53888] transition-colors relative group"
+                aria-current={isActive ? 'true' : undefined}
+                className={`rounded-full px-2 lg:px-3 py-1.5 text-xs lg:text-sm font-semibold uppercase tracking-wide transition-colors duration-200 ${
+                  isActive
+                    ? 'bg-[#F7A8C4]/70 text-[#AC1754]'
+                    : 'text-[#AC1754] hover:bg-[#F7A8C4]/35 hover:text-[#E53888]'
+                }`}
               >
                 {item.label}
-                <span
-                  className={`absolute bottom-0 left-0 h-0.5 bg-[#E53888] transition-all duration-300 ${
-                    isActive ? 'w-full' : 'w-0 group-hover:w-full'
-                  }`}
-                ></span>
               </button>
             );
           })}
-          <LangSwitch tone="light" />
+          <LangSwitch tone="light" className="ml-1 lg:ml-2" />
         </div>
 
       </div>

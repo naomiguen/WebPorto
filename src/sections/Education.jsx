@@ -15,7 +15,7 @@ const Education = () => {
       <FloatingSparkle className="left-[6%] bottom-14 text-white/50" delay={-2} />
 
       <div className="relative max-w-6xl mx-auto">
-        <Reveal as="h2" className="text-2xl sm:text-3xl md:text-4xl font-black text-[#7A0F3A] mb-12 sm:mb-16 md:mb-20 text-center uppercase tracking-widest">
+        <Reveal as="h2" className="text-2xl sm:text-3xl md:text-4xl title-pop font-black mb-12 sm:mb-16 md:mb-20 text-center uppercase tracking-widest">
           {t.section.education}
         </Reveal>
 
@@ -68,6 +68,18 @@ const Education = () => {
                   {tr("education", item.institution, "description", item.description)}
                 </p>
 
+                {/* Info tambahan (opsional): IPK, tugas akhir, dll. */}
+                {item.highlights && (
+                  <dl className="mt-5 space-y-3">
+                    {tr("education", item.institution, "highlights", item.highlights).map(({ label, value }) => (
+                      <div key={label} className="rounded-2xl bg-[#F7A8C4]/25 px-4 py-3">
+                        <dt className="text-xs font-bold uppercase tracking-wide text-[#AC1754]">{label}</dt>
+                        <dd className="mt-0.5 text-sm sm:text-base font-semibold leading-snug text-gray-700">{value}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                )}
+
                 {/* Decorative Bottom Border */}
                 <div className="mt-6 h-1 w-16 bg-gradient-to-r from-[#AC1754] to-[#E53888] rounded-full"></div>
               </div>
@@ -81,7 +93,7 @@ const Education = () => {
           <div className="mt-12 sm:mt-16 md:mt-20">
             <Reveal
               as="h3"
-              className="mb-6 sm:mb-8 text-center text-xl sm:text-2xl font-black uppercase tracking-widest text-[#7A0F3A]"
+              className="mb-6 sm:mb-8 text-center text-xl sm:text-2xl title-pop font-black uppercase tracking-widest"
             >
               {t.section.achievements}
             </Reveal>

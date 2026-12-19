@@ -69,3 +69,41 @@
 .glow-white { filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.95)) drop-shadow(0 0 12px rgba(255, 255, 255, 0.55)); }
 .glow-gold { filter: drop-shadow(0 0 6px rgba(255, 214, 102, 0.95)) drop-shadow(0 0 14px rgba(255, 190, 80, 0.55)); }
 .glow-pink { filter: drop-shadow(0 0 5px rgba(255, 61, 129, 0.85)) drop-shadow(0 0 12px rgba(255, 61, 129, 0.45)); }
+
+/* Judul "stiker": isi putih dengan garis tepi magenta. Terbaca di atas pink apa pun dan sesuai palet.
+   Garis tepi digambar DI BELAKANG isi (paint-order), jadi huruf tidak menipis. */
+.title-pop {
+  color: #fff;
+  -webkit-text-stroke: 0.15em #ac1754;
+  paint-order: stroke fill;
+  stroke-linejoin: round;
+  text-shadow: 0 0.07em 0 #ac1754, 0 0.14em 0.35em rgba(172, 23, 84, 0.35);
+}
+.title-pop-hot {
+  -webkit-text-stroke-color: #e53888;
+  text-shadow: 0 0.07em 0 #e53888, 0 0.14em 0.35em rgba(229, 56, 136, 0.35);
+}
+
+/* Judul hero: isi putih, garis tepi magenta yang TIPIS dan RATA di semua sisi (tanpa bayangan keras),
+   ditambah bayangan lembut agar terangkat dari latar. */
+.hero-pop {
+  --pop: #ac1754;
+  color: #fff;
+  -webkit-text-stroke: 0.085em var(--pop);
+  paint-order: stroke fill;
+  stroke-linejoin: round;
+  text-shadow: 0 0.06em 0.2em rgba(120, 10, 60, 0.4);
+}
+.hero-pop-hot {
+  --pop: #e53888;
+}
+
+/* Paragraf hero: gaya sama dengan judul hero (isi putih + garis tepi magenta), versi untuk teks kecil */
+.hero-pop-text {
+  color: #fff;
+  -webkit-text-stroke: 0.2em #ac1754;
+  paint-order: stroke fill;
+  stroke-linejoin: round;
+  letter-spacing: 0.01em;
+  text-shadow: 0 0.1em 0.4em rgba(120, 10, 60, 0.3);
+}

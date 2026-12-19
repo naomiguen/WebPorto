@@ -43,31 +43,35 @@ const Hero = () => {
       <div className="relative z-10 max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-12 lg:gap-16 items-center w-full">
 
         {/* KIRI: TEKS PERKENALAN */}
-        <div className="order-2 lg:order-1 text-center lg:text-left">
-          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-[#6B0D33] leading-[1.1]">
-            <span className="block animate-fade-up motion-reduce:animate-none" style={delay(0.1)}>
+        <div className="order-2 lg:order-1 mt-8 lg:mt-0 text-center lg:text-left">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black leading-[1.1] tracking-wide">
+            <span className="hero-pop hero-pop-hot block animate-fade-up motion-reduce:animate-none" style={delay(0.1)}>
               {t.hero.greeting}{" "}
-              <span className="inline-block origin-[70%_70%] animate-wave motion-reduce:animate-none" aria-hidden="true">
+              <span className="inline-block origin-[70%_70%] animate-wave motion-reduce:animate-none [-webkit-text-stroke:0] [text-shadow:none]" aria-hidden="true">
                 👋
               </span>
             </span>
             <span
-              className="text-[#6B0D33] text-4xl sm:text-5xl md:text-6xl lg:text-5xl xl:text-7xl block mt-2 animate-fade-up motion-reduce:animate-none"
+              className="hero-pop text-4xl sm:text-5xl md:text-6xl lg:text-5xl xl:text-7xl block mt-3 animate-fade-up motion-reduce:animate-none"
               style={delay(0.3)}
             >
               {PROFILE.name}
             </span>
           </h1>
           <p
-            className="mt-4 sm:mt-6 text-base sm:text-lg md:text-xl text-[#4A0824] leading-relaxed max-w-xl mx-auto lg:mx-0 px-2 sm:px-0 animate-fade-up motion-reduce:animate-none"
+            className="mt-6 sm:mt-8 lg:mt-10 text-base sm:text-lg md:text-xl hero-pop-text font-semibold leading-relaxed max-w-xl mx-auto lg:mx-0 px-2 sm:px-0 animate-fade-up motion-reduce:animate-none"
             style={delay(0.5)}
           >
             {tr("profile", "main", "about", PROFILE.about)}
           </p>
           <div className="mt-6 sm:mt-8 md:mt-10 animate-fade-up motion-reduce:animate-none" style={delay(0.7)}>
-            <button className="bg-[#AC1754] text-white px-8 sm:px-10 py-3 sm:py-4 rounded-2xl font-bold text-base sm:text-lg hover:bg-[#E53888] transition-all shadow-xl hover:-translate-y-1 active:scale-95 border-2 border-white/20">
+            <a
+              href={PROFILE.cv}
+              download
+              className="inline-block bg-[#AC1754] text-white px-8 sm:px-10 py-3 sm:py-4 rounded-2xl font-bold text-base sm:text-lg hover:bg-[#E53888] transition-all shadow-xl hover:-translate-y-1 active:scale-95 border-2 border-white/20"
+            >
               {t.hero.cv}
-            </button>
+            </a>
           </div>
         </div>
 

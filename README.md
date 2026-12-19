@@ -1,6 +1,6 @@
 # Portofolio Naomi Ratna Marisaha Guen
 
-Website portofolio pribadi: profil, pendidikan, magang & asisten, organisasi, kepanitiaan, projek, dan keahlian,
+Website portofolio pribadi: profil, pendidikan, pengalaman kerja & magang, organisasi, kepanitiaan, projek, dan keahlian,
 lengkap dengan halaman dokumentasi foto untuk tiap pengalaman. Tersedia dalam **Bahasa Indonesia** dan **English**.
 
 **Website:** https://naomiratnamarisahaguen.vercel.app/
@@ -9,12 +9,12 @@ lengkap dengan halaman dokumentasi foto untuk tiap pengalaman. Tersedia dalam **
 
 - **Hero interaktif** dengan objek 3D lucu (hati, pita, lipstik, bunga, bintang, cermin) yang melayang dan ikut bergerak mengikuti kursor, dibuat dengan three.js.
 - **Dua bahasa (ID / EN)**: tombol ganti bahasa di navbar, pilihan diingat di perangkat pengunjung.
-- **Magang & Asisten**: linimasa magang dan asisten dosen/laboratorium.
+- **Pengalaman Kerja & Magang**: linimasa kerja, magang, dan asisten dosen/laboratorium.
 - **Beasiswa & Pencapaian**: daftar beasiswa dan pencapaian.
 - **Organisasi & Kepanitiaan**: linimasa zig-zag. Setiap pengalaman organisasi punya halaman dokumentasi foto.
 - **Galeri dokumentasi**: grid foto per kegiatan dengan tampilan foto penuh (lightbox, bisa digeser/pakai keyboard).
 - **Showcase Projek**: teknologi yang dipakai, link demo, dan link repository.
-- **Keahlian**: logo teknologi yang berjalan ke samping.
+- **Keahlian**: logo teknologi yang berjalan ke samping, plus kartu teknik & metode dan keahlian non teknis.
 - **Tulisan**: kartu tulisan pilihan dari [Medium](https://medium.com/@guenn4) (judul, tanggal, kutipan, waktu baca).
 - **Animasi halus**: elemen muncul saat di-scroll, bintang berkelip di latar. Otomatis nonaktif untuk pengunjung yang memilih "kurangi gerakan" di perangkatnya.
 - **Responsif** untuk HP, tablet, dan desktop.
@@ -61,6 +61,7 @@ Buka alamat yang tampil di terminal (biasanya http://localhost:5173).
 ├── public/                 Gambar & aset statis. Foto dibagi per pengalaman (lihat di bawah)
 │   ├── favicon.svg, apple-touch-icon.png, og-image.png   (tetap di sini: dipakai index.html)
 │   ├── profil/             Foto profil
+│   ├── cv/                 CV (PDF) untuk tombol "Download CV"
 │   ├── pendidikan/         Foto sekolah
 │   ├── magang-asisten/     Dokumentasi magang  → bmkg/
 │   ├── beasiswa/           Dokumentasi beasiswa → bank-indonesia/
@@ -91,14 +92,15 @@ Hampir semua teks ada di satu file: **`src/constants/index.js`**. Tidak perlu me
 
 | Ingin mengubah | Bagian di `constants/index.js` |
 |---|---|
-| Nama & deskripsi diri di hero | `PROFILE` |
+| Nama & deskripsi diri di hero, file CV | `PROFILE` |
 | Pendidikan | `EDUCATION` |
-| Magang & asisten | `WORK_EXPERIENCE` |
+| Pengalaman kerja, magang & asisten | `WORK_EXPERIENCE` |
 | Beasiswa & pencapaian | `ACHIEVEMENTS` |
 | Organisasi | `ORGANIZATIONS` |
 | Kepanitiaan | `COMMITTEES` |
 | Projek | `PROJECTS` |
 | Logo keahlian | `SKILLS` |
+| Teknik & keahlian non teknis | `SKILL_TAGS` |
 | Tulisan pilihan dari Medium | `WRITINGS` |
 | Foto dokumentasi | `GALLERY_DATA` |
 
@@ -107,7 +109,7 @@ Contoh menambah satu pengalaman magang/asisten:
 ```js
 {
   key: "ta-algoritma",                       // pengenal unik (dipakai untuk terjemahan)
-  type: "teaching",                          // "intern" | "teaching" | "lab" (menentukan ikon)
+  type: "teaching",                          // "intern" | "teaching" | "lab" | "tutor" (menentukan ikon)
   period: "Agustus - Desember 2027",
   role: "Asisten Dosen Algoritma",
   organization: "Institut Teknologi Kalimantan",
@@ -192,7 +194,7 @@ Satu halaman bisa berisi beberapa kegiatan (tambahkan beberapa objek di `kegiata
   | Kelompok | Kunci |
   |---|---|
   | `education` | `institution` |
-  | `work`, `achievements` | `key` |
+  | `work`, `achievements`, `skillTags` | `key` |
   | `organizations` | `role` (Indonesia) |
   | `committees` | `event` |
   | `projects` | `title` (Indonesia) |
