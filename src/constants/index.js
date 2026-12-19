@@ -13,8 +13,11 @@ const FOTO = {
   pemandu        : "/organisasi/pemandu-lkmm",
   staffHmif      : "/organisasi/hmif-staff",
   staffMagang    : "/organisasi/hmif-staff-magang",
+  ppLkmm12       : "/kepanitiaan/pp-lkmm-xii",
+  cerdasGenbi    : "/kepanitiaan/cerdas-kebanksentralan-genbi",
   decathlon      : "/kepanitiaan/decathlon-pmk-2025",
   infinite4      : "/kepanitiaan/infinite-vol4",
+  mcMaba         : "/kepanitiaan/mc-maba-informatika-2024",
   retreat        : "/kepanitiaan/retreat-pmk-2024",
   hutKm          : "/kepanitiaan/hut-km-2024",
   spinEtam       : "/kepanitiaan/spin-etam-2024",
@@ -154,6 +157,7 @@ export const ORGANIZATIONS = [
     role: "Kepala Divisi Eksternal",
     organization: "Badan Manajerial KM ITK",
     description: "Memimpin divisi dalam merencanakan dan menjalankan program kerja yang berhubungan dengan pihak eksternal kampus, serta membangun dan menjaga relasi dengan organisasi dan mitra di luar kampus.",
+    image: `${FOTO.badanManajerial}/kadiv-eksternal.jpeg`,
   },
   {
     year: "Maret 2026 - Sekarang",
@@ -200,18 +204,23 @@ export const ORGANIZATIONS = [
 ];
 
 // Terbaru di atas. `image` opsional: kalau dikosongkan, kartunya tampil tanpa foto.
+// `wide: true` untuk banner atau foto ramai 16:9: ditampilkan utuh, sisi kiri-kanannya tidak terpotong.
 export const COMMITTEES = [
   {
     year: "Oktober 2026 - Sekarang",
     role: "Sekretaris dan Bendahara",
     event: "PP LKMM XII ITK",
     description: "Mengelola dana kegiatan dari kampus, menyusun Rencana Anggaran Belanja (RAB) bersama koordinator antar divisi, serta mencatat aliran dana secara transparan. Menyusun proposal, surat, LPJ, dan SPJ kegiatan, lalu melaporkannya kepada unit keuangan kampus.",
+    image: `${FOTO.ppLkmm12}/ring-one.jpeg`,
+    wide: true,
   },
   {
     year: "Oktober 2026 - Sekarang",
     role: "Sekretaris 1",
     event: "Cerdas Kebanksentralan GenBI Balikpapan",
     description: "Mengelola administrasi kesekretariatan panitia, mulai dari penyusunan proposal kegiatan hingga persuratan, serta mendokumentasikan setiap rapat dalam notulensi sebagai acuan keputusan dan tindak lanjut kepanitiaan.",
+    image: `${FOTO.cerdasGenbi}/panitia.jpeg`,
+    wide: true,
   },
   {
     year: "2025",
@@ -232,6 +241,7 @@ export const COMMITTEES = [
     role: "Master of Ceremony (MC)",
     event: "Penyambutan Mahasiswa Baru Informatika 2024",
     description: "Menyusun skrip MC dan memandu jalannya acara penyambutan mahasiswa baru Informatika dari pembukaan hingga penutupan, serta menjaga alur dan suasana acara tetap kondusif.",
+    image: `${FOTO.mcMaba}/mc.jpeg`,
   },
   {
     year: "2024",

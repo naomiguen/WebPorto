@@ -132,6 +132,7 @@ public/
 │   ├── hmif-staff/
 │   └── hmif-staff-magang/
 ├── kepanitiaan/
+│   ├── pp-lkmm-xii/  cerdas-kebanksentralan-genbi/  mc-maba-informatika-2024/
 │   ├── decathlon-pmk-2025/  infinite-vol4/  retreat-pmk-2024/
 │   └── hut-km-2024/  spin-etam-2024/  infinite-vol3/
 ├── magang-asisten/bmkg/

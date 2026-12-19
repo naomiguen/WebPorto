@@ -267,7 +267,7 @@ const Experience = () => {
                           alt={tr("committees", item.event, "role", item.role)}
                           loading="lazy"
                           decoding="async"
-                          className="w-full h-64 sm:h-80 md:h-96 lg:h-[400px] object-cover group-hover:scale-110 transition-transform duration-500"
+                          className={`w-full ${item.wide ? 'aspect-video' : 'h-64 sm:h-80 md:h-96 lg:h-[400px]'} object-cover group-hover:scale-110 transition-transform duration-500`}
                         />
                         <div className="absolute bottom-4 right-4 bg-white p-3 rounded-2xl opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-300 z-20">
                           <Users size={24} className="text-[#AC1754]" />
